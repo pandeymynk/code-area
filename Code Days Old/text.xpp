@@ -1,0 +1,50 @@
+#include <iostream>
+#include <graphics.h>
+#include <cmath>
+
+void DDALine(int x1, int y1, int x2, int y2) {
+    int dx = x2 - x1;
+    int dy = y2 - y1;
+    int steps = abs(dx) > abs(dy) ? abs(dx) : abs(dy);
+    
+    float xIncrement = float(dx) / float(steps);
+    float yIncrement = float(dy) / float(steps);
+    
+    float x = x1;
+    float y = y1;
+    
+    for (int i = 0; i <= steps; i++) {
+        putpixel(round(x), round(y), WHITE);
+        x += xIncrement;
+        y += yIncrement;
+    }
+}
+
+void DDACircle(int xc, int yc, int r) {
+    float x = r;
+    float y = 0;
+    float theta = 0;
+    float angle_increment = 1.0 / r;
+    
+    while (theta <= 2 * M_PI) {
+        x = xc + r * cos(theta);
+        y = yc + r * sin(theta);
+        putpixel(round(x), round(y), WHITE);
+        theta += angle_increment;
+    }
+}
+
+int main() {
+    int gd = DETECT, gm;
+    initgraph(&gd, &gm, "");
+    
+    // DDA Line
+    DDALine(100, 100, 400, 300);
+    
+    // DDA Circle
+    DDACircle(300, 200, 100);
+    
+    delay(5000);
+    closegraph();
+    return 0;
+}
