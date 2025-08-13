@@ -1,0 +1,20 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+int main(){
+    int arr[8] = {1,4,3,5,9,8,1,6};
+    vector<int>ans(8,-1);
+    for(int i = 0;i<8;i++){
+        for(int j = i+1;j<8;j++){
+            if(arr[i]<arr[j]){
+               ans[i]=arr[j] ;
+               break;
+            }
+            
+        }
+    }
+    for (int i = 0; i < 8; i++)
+    {
+        cout << ans[i] << " ";
+    }
+}
